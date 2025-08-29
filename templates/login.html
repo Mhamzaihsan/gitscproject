@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Login - Youtube{% endblock %}
+
+{% block content %}
+<section class="auth-section d-flex flex-column align-items-center justify-content-center">
+  <div class="auth-card p-4 p-md-4">
+    <h2 class="text-center mb-3 fw-bold auth-title">Login to Your Account</h2>
+    <form method="POST">
+      <div class="mb-2">
+        <label for="username" class="form-label">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          class="form-control form-control-md" 
+          placeholder="Enter username" 
+          required
+        >
+      </div>
+      <div class="mb-4">
+        <label for="password" class="form-label">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          class="form-control form-control-md" 
+          placeholder="Enter password" 
+          required
+        >
+      </div>
+      <button type="submit" class="btn btn-gradient w-70 py-2 fw-semibold">
+        Login
+      </button>
+    </form>
+    <div class="text-center mt-3 small">
+      Don’t have an account?
+      <a href="{{ url_for('register') }}" class="link-highlight">Register here</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

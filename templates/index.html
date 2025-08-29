@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Home - Youtube{% endblock %}
+{% block content %}
+<div class="row">
+  {% for video in videos %}
+    <div class="col-md-3 mb-5">
+      <div class="card h-100 shadow-sm">
+        <video class="card-img-top" controls preload="metadata">
+          <source src="{{ video.url }}" type="video/mp4">
+        </video>
+        <div class="card-body">
+          <h5 class="card-title">{{ video.title }}</h5>
+          <p class="card-text text medium">{{ video.genre }} | Rated {{ video.age_rating }}</p>
+        </div>
+        <div class="card-footer text-end">
+          <a href="{{ url_for('watch', video_id=video.id) }}" class="btn btn-outline-primary btn-sm">Watch</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
